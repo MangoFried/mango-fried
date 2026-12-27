@@ -123,44 +123,74 @@
         <!-- About -->
         <section id="about" class="section max-container">
             <h2 class="title">About me</h2>
-            <p class="description">
-            I became interested in computers after my 20s, and now I studied as a soft engineer at a computer academy for eight
-            months, got a job at a company called Fulvig Bio, maintained and maintained our company's shopping mall made of word
-            processors for two years, and graduated from a four-year bachelor's degree in computer engineering at the same time.
-            </p>
+
+            <!-- 자기소개와 경력 타임라인 -->
+            <div class="about__content">
+                <div class="about__story">
+                    <p class="about__greeting">Hello again, I'm Joong.</p>
+                    <h3 class="about__title">궁금한 건 그냥 지나치지 않는,<br/>
+                        <strong>조금씩 성장하는 엔지니어.</strong>
+                    </h3>
+                    <p>20대에는 컴퓨터와 웹 개발에 관심이 많았습니다. 직접 홈페이지를 만들어 보기도 하고, 품질관리 업무를 경험하면서 다양한 분야에 도전해 왔습니다.</p>
+                    <p>지금은 승강기와 기계식주차기를 유지보수하고 있습니다. 현장에서 만나는 크고 작은 고장들을 해결하며 기계와 전기의 원리를 하나씩 알아가는 과정에 재미를 느낍니다.</p>
+                    <p>앞으로도 새로운 기술을 배우며 더 넓은 산업설비 분야로 나아가고 싶습니다.</p>
+                </div>
+                <ul class="about__journey">
+                    <li class="about__step">
+                        <p class="about__stage">BACKGROUND</p>
+                        <h3>품질관리 · 웹 개발 학습</h3>
+                        <p>품질관리 실무 경험 및 소프트웨어 기초 학습</p>
+                    </li>
+                    <li class="about__step about__step--current">
+                        <p class="about__stage">PRESENT</p>
+                        <h3>설비 유지보수 엔지니어</h3>
+                        <p>승강기 · 기계식주차기 점검 및 고장 분석</p>
+                    </li>
+                    <li class="about__step">
+                        <p class="about__stage">NEXT STEP</p>
+                        <h3>산업설비 엔지니어</h3>
+                        <p>기계공학 역량 강화 및 발전설비 분야로의 성장</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 기존 기술 카드와 아이콘 마우스오버 효과 유지 -->
             <ul class="majors">
                 <li class="major">
-                    <i class="fa-brands fa-html5 major__icon"></i>
-                    <p class="major__title">Front-end</p>
-                    <p>HTML, CSS, Javascript, TypeScript, React, Vue, WebAPIs</p>
+                    <i class="fa-solid fa-gear major__icon" aria-hidden="true"></i>
+                    <p class="major__title">Mechanical</p>
+                    <p class="major__subtitle">기계설비</p>
+                    <p>권상기, 모터, 브레이크<br/>
+                        체인 및 스프로킷, 유압장치<br/>
+                        도어 구동장치, 기계설비 점검</p>
                 </li>
                 <li class="major">
-                    <i class="fa-solid fa-mobile major__icon"></i>
-                    <p class="major__title">Mobile</p>
-                    <p>Android, IOS, React, navtive, Flutter, Java, Swift, Kotlin</p>
+                    <i class="fa-solid fa-bolt major__icon" aria-hidden="true"></i>
+                    <p class="major__title">Electrical</p>
+                    <p class="major__subtitle">전기제어</p>
+                    <p>인버터, 전자접촉기, 릴레이<br/>
+                        SMPS, 근접·포토센서<br/>
+                        전기회로도 분석 및 계측</p>
                 </li>
                 <li class="major">
-                    <i class="fa-solid fa-server major__icon"></i>
-                    <p class="major__title">Back-end</p>
-                    <p>Java, Javascript, Go, Nodejs, Rest APIs, GraphQL</p>
+                    <i class="fa-solid fa-microchip major__icon" aria-hidden="true"></i>
+                    <p class="major__title">PLC &amp; Control</p>
+                    <p class="major__subtitle">PLC 및 자동화</p>
+                    <p>LS XG5000, MASTER-K<br/>
+                        래더 로직, 입출력 모니터링<br/>
+                        디바이스 추적 및 고장 분석</p>
                 </li>
             </ul>
-            <ul class="jobs">
-                <li class="job">
-                    <img src="images/jobs/samsung.png" alt="samsung logo">
-                    <div>
-                        <p class="job__name">Samsung as Junior Software Engineer</p>
-                        <p class="job__period">2019 Oct- 2021 Jun</p>
-                    </div>
-                </li>
-                <li class="job">
-                    <img src="images/jobs/fulvicbio.png" alt="fulvicbio logo">
-                    <div>
-                        <p class="job__name">FulvicBio as Junior Software Engineer</p>
-                        <p class="job__period">2021 Jun- 2023 Nov</p>
-                    </div>
-                </li>
-            </ul>
+
+            <!-- 보유 자격 및 교육 -->
+            <div class="about__qualifications">
+                <strong>Qualifications</strong>
+                <ul>
+                    <li>승강기기능사</li>
+                    <li>전기기능사</li>
+                    <li>승강기 자체점검자 교육</li>
+                </ul>
+            </div>
         </section>
         <!-- Skills -->
         <section id="skills" class="section">
