@@ -458,24 +458,66 @@ button:focus {
 
 /* 자격 및 교육 */
 .about__qualifications {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
   text-align: start;
 }
 
-.about__qualifications ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+.about__qualifications h3 {
+  font-size: 1.4rem;
+  color: var(--color-primary);
+  margin-bottom: 1.2rem;
 }
 
+.about__qualifications ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* 자격 카드 및 그림자 */
 .about__qualifications li {
-  border: 1px solid #d5dfe3;
-  border-radius: 20px;
-  padding: 0.35rem 0.8rem;
-  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.2rem 0.9rem;
+  background-color: var(--color-white);
+  border: 1px solid #e2e7eb;
+  border-radius: 12px;
+  box-shadow: 0 5px 12px rgba(5, 10, 19, 0.06),
+              0 2px 4px rgba(5, 10, 19, 0.03);
+  transition: all 300ms ease;
+}
+
+/* 마우스오버 시 카드가 가볍게 올라가는 효과 */
+.about__qualifications li:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-accent);
+  box-shadow: 0 10px 22px rgba(5, 10, 19, 0.13);
+}
+
+.qualification__icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  background-color: rgba(13, 189, 233, 0.08);
+  color: #009bbb;
+  font-size: 1.5rem;
+  border-radius: 10px;
+}
+
+.qualification__name {
+  color: var(--color-primary);
+  font-size: 0.95rem;
+  font-weight: bold;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.qualification__type {
+  color: #087e9b;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
 }
 
 /* Skills */
@@ -878,6 +920,11 @@ button:focus {
       max-width: 25rem;
   }
   
+  /* 모바일 자격 카드는 세로로 배치 */
+  .about__qualifications ul {
+      grid-template-columns: 1fr;
+  }
+
   .skills__container {
       grid-template-columns: 1fr;
   }
