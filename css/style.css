@@ -316,6 +316,101 @@ button:focus {
 }
 
 /* About */
+#about {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+}
+
+#about .title {
+  color: var(--color-primary);
+  margin-bottom: 2.5rem;
+}
+
+/* 자기소개와 경력 타임라인 */
+.about__content {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  text-align: start;
+}
+
+.about__greeting,
+.about__stage {
+  color: #087e9b;
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.about__title {
+  color: var(--color-primary);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.45;
+  margin-bottom: 1rem;
+  word-break: keep-all;
+}
+
+.about__title strong {
+  color: #087e9b;
+}
+
+.about__story > p:not(.about__greeting) {
+  color: #202630;
+  line-height: 1.9;
+  margin-bottom: 0.8rem;
+  word-break: keep-all;
+}
+
+.about__journey {
+  border-left: 2px solid #d5e0e5;
+  padding-left: 1.5rem;
+  margin-left: 0.5rem;
+}
+
+.about__step {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.about__step:last-child {
+  margin-bottom: 0;
+}
+
+/* 타임라인 원형 표시 */
+.about__step::before {
+  content: '';
+  position: absolute;
+  top: 0.3rem;
+  left: -2rem;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background-color: var(--color-white);
+}
+
+.about__step--current::before {
+  background-color: var(--color-accent);
+}
+
+.about__stage {
+  letter-spacing: 1px;
+}
+
+.about__step h3 {
+  color: var(--color-primary);
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.about__step p:not(.about__stage) {
+  color: #202630;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+/* 기존 기술 카드 디자인 유지 */
 .majors {
   display: flex;
   justify-content: space-between;
@@ -324,16 +419,18 @@ button:focus {
 }
 
 .major {
+  flex: 1;
   max-width: 350px;
-  max-height: 350px;
   background-color: var(--color-primary-variant);
   padding: 2rem 1rem;
   color: var(--color-text);
   border-radius: 1rem;
   cursor: default;
   box-shadow: 4.0px 8.0px 8.0px rgba(0,0,0,0.38);
+  line-height: 1.8;
 }
 
+/* 기존 아이콘 회전 및 확대 효과 */
 .major:hover .major__icon{
   transform: rotate(-15deg) scale(1.2);
   
@@ -349,27 +446,36 @@ button:focus {
 .major__title {
   font-size: 1.5rem;
   font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+.major__subtitle {
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  font-weight: bold;
   margin-bottom: 1rem;
 }
 
-.jobs {
+/* 자격 및 교육 */
+.about__qualifications {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
   text-align: start;
 }
 
-.job {
+.about__qualifications ul {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.job__name {
-  color: var(--color-primary);
-}
-
-.job__period {
-  color: var(--color-primary-variant);
-  font-size: 0.8rem;
+.about__qualifications li {
+  border: 1px solid #d5dfe3;
+  border-radius: 20px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
 }
 
 /* Skills */
@@ -756,17 +862,20 @@ button:focus {
       font-size: 0.75rem;
   }
 
+  /* 모바일 자기소개 및 기술 카드 */
+  .about__content {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+  }
+
   .majors {
       flex-direction: column;
       align-items: center;
   }
 
   .major {
+      width: 100%;
       max-width: 25rem;
-  }
-
-  .job {
-      justify-content: center;
   }
   
   .skills__container {
