@@ -561,62 +561,161 @@ button:focus {
   }
 
 
+/* 기술 역량과 도구를 좌우로 배치 */
+.skills__intro {
+  color: #cbd4df;
+  margin: 1rem 0;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
 .skills__container {
   display: grid;
   grid-template-columns: 6fr 4fr;
-  margin: 2rem 3rem;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 4.0px 8.0px 8.0px rgba(0,0,0,0.38);
-  
+  gap: 1rem;
+  margin: 2rem 0;
+  text-align: start;
 }
 
-.skills__container__coding {
+/* 공통 카드 디자인 */
+.skills__container__technical,
+.skills__container__tools,
+.skills__container__troubleshooting {
+  min-width: 0;
+  background-color: var(--color-primary);
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 11px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.27);
+}
+
+.skills__container__technical {
   grid-row: span 2;
-  padding: 0.5rem;
-  background-color: var(--color-primary);
 }
 
-.skills__container__tools {
-  padding: 2rem;
-}
-
-.skills__container__etc {
-  padding: 3rem;
-  background-color: var(--color-primary);
-  filter: brightness(150%);
+.skills__container__troubleshooting {
+  background-color: #101824;
 }
 
 .skills__title {
   color: var(--color-accent);
-  margin-bottom: 1rem;
+  margin-bottom: 1.2rem;
   font-size: 1.3rem;
 }
 
-.bar {
+/* 기술 목록 */
+.skills__item {
   display: flex;
-  flex-direction: column;
-  padding: 1rem;
-  gap: 0.5rem;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #283541;
 }
 
-.bar__metadata {
-  
+.skills__item:first-child {
+  padding-top: 0;
+}
+
+.skills__item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.skills__icon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  color: var(--color-accent);
+  background-color: rgba(13, 189, 233, 0.08);
+  font-size: 1.2rem;
+}
+
+.skills__item__text {
+  flex: 1;
+  min-width: 0;
+  word-break: keep-all;
+}
+
+.skills__item__text strong {
+  font-size: 1rem;
+}
+
+.skills__item__text p {
+  color: #b7c3d1;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-top: 0.3rem;
+}
+
+/* 숙련도 숫자 대신 현장 실무와 학습 구분 */
+.skills__status {
+  border: 1px solid rgba(13, 189, 233, 0.27);
+  background-color: rgba(13, 189, 233, 0.05);
+  color: var(--color-accent);
+  border-radius: 4px;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.skills__status--learning {
+  color: #ffc272;
+  border-color: rgba(255, 194, 114, 0.27);
+  background-color: rgba(255, 194, 114, 0.05);
+}
+
+/* 현장 도구 */
+.skills__tool {
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.bar__bg {
-  width: 100%;
-  height: 3px;
-  background-color: var(--color-primary-variant);
+.skills__tool:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
-.bar__value {
-  height: 3px;
+.skills__tool strong {
+  font-size: 0.9rem;
+}
+
+.skills__tool span {
+  font-size: 0.75rem;
+  color: #b9c6d2;
+  text-align: end;
+  word-break: keep-all;
+}
+
+/* 고장 분석 과정 */
+.skills__workflow li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.skills__workflow li:last-child {
+  margin-bottom: 0;
+}
+
+.skills__workflow li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
   background-color: var(--color-accent);
+  box-shadow: 0 0 0 4px rgba(13, 189, 233, 0.1);
 }
-
 
 /* Work */
 
@@ -943,8 +1042,19 @@ button:focus {
       grid-template-columns: 1fr;
   }
 
+  /* 모바일 기술 카드는 세로로 배치 */
   .skills__container {
       grid-template-columns: 1fr;
+  }
+
+  .skills__container__technical {
+      grid-row: auto;
+  }
+
+  .skills__container__technical,
+  .skills__container__tools,
+  .skills__container__troubleshooting {
+      padding: 1rem;
   }
 
   .categories {
