@@ -25,9 +25,26 @@
     <!-- TypeIt -->
     <!-- CSS 연결 -->
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        #work .engineering-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 2rem 0; }
+        #work .engineering-nav a { display: block; padding: .65rem 1.5rem; min-width: 130px; border: 1px solid var(--color-accent); border-radius: 5px; font-size: 1.1rem; }
+        #work .engineering-nav a:hover, #work .engineering-nav a:focus-visible, #work .engineering-nav .all { background: var(--color-accent); color: var(--color-primary); }
+        #work .engineering-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+        #work .engineering-card { display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-height: 215px; padding: 1.6rem; background: var(--color-primary-variant); border: 1px solid #344455; border-radius: 10px; transition: border-color .2s, transform .2s; height: 100%; }
+        #work .engineering-card:hover, #work .engineering-card:focus-visible { border-color: var(--color-accent); transform: translateY(-3px); }
+        #work .engineering-card .engineering-icon { display: inline-grid; place-items: center; width: 46px; height: 46px; margin-bottom: 1.1rem; color: var(--color-accent); border-radius: 9px; background: #0dbde91a; font-size: 1.4rem; }
+        #work .engineering-card h3 { margin-bottom: .65rem; font-size: 1.25rem; }
+        #work .engineering-card p { color: #b6c4d2; font-size: .95rem; line-height: 1.65; margin-bottom: 1.3rem; }
+        #work .engineering-card .engineering-open { margin-top: auto; font-weight: 600; font-size: .9rem; color: var(--color-accent); }
+        #work .engineering-card:focus-visible, #work .engineering-nav a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+        @media (max-width: 768px) {
+            #work .engineering-cards { grid-template-columns: 1fr; }
+            #work .engineering-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+            #work .engineering-nav a { min-width: 0; padding: .7rem .5rem; font-size: 1rem; }
+        }
+    </style>
     <!-- 자바스크립트 연결 defer 추가 html문서 다음 스크립트 실행 -->
     <script type="module" src="src/main.js" defer></script>
-    <script type="module" src="src/projects.js" defer></script>
     <script type="module" src="src/active_menu.js" defer></script>
 </head>
 
@@ -198,103 +215,39 @@
         <section id="work" class="section">
             <div class="max-container">
                 <h2 class="title">My work</h2>
-            <p class="description">Projects</p>
-            <ul class="categories">
-                <li>
-                    <button class="category category--selected" data-category="all">All
-                        <span class="category__count">8</span>
-                    </button>
-                </li>
-                <li>
-                    <button class="category" data-category="front-end">Front-end
-                        <span class="category__count">3</span>
-                    </button>
-                </li>
-                <li>
-                    <button class="category" data-category="back-end">Back-end
-                        <span class="category__count">3</span>
-                    </button>
-                </li>
-                <li>
-                    <button class="category" data-category="mobile">Mobile
-                        <span class="category__count">2</span>
-                    </button>
-                </li>
-            </ul>
-            <ul class="projects">
-                <li class="project" data-type="front-end">
-                    <a href="#" target="_blank">
-                        <img src="images/projects/project1.webp" alt="project1" class="project__img"/>
-                        <div class="project__metadata">
-                            <h3 class="project__title">Project #1</h3>
-                            <p>Clone Coding with HTML, CSS</p>
-                        </div>
-                    </a>
-                </li>
-                <li class="project" data-type="front-end">
-                    <a href="#" target="_blank">
-                    <img src="images/projects/project2.webp" alt="project2" class="project__img"/>
-                        <div class="project__metadata">
-                            <h3 class="project__title">Project #2</h3>
-                            <p>Clone Coding with HTML, CSS</p>
-                        </div>
-                    </a>
-                </li>
-                <li class="project" data-type="front-end">
-                    <a href="#" target="_blank">
-                    <img src="images/projects/project3.webp" alt="project3" class="project__img"/>
-                        <div class="project__metadata">
-                            <h3 class="project__title">Project #3</h3>
-                            <p>Clone Coding with HTML, CSS</p>
-                        </div>
-                    </a>
-                </li>
-                <li class="project" data-type="back-end">
-                    <a href="#" target="_blank">
-                    <img src="images/projects/project4.webp" alt="project4" class="project__img"/>
-                        <div class="project__metadata">
-                            <h3 class="project__title">Project #4</h3>
-                            <p>Clone Coding with HTML, CSS</p>
-                        </div>
-                    </a>
-                </li>
-                <li class="project" data-type="back-end">
-                    <a href="#" target="_blank">
-                    <img src="images/projects/project5.webp" alt="project5" class="project__img"/>
-                        <div class="project__metadata">
-                            <h3 class="project__title">Project #5</h3>
-                            <p>Clone Coding with HTML, CSS</p>
-                        </div>
-                    </a>
-                </li>
-                <li class="project" data-type="back-end">
-                    <a href="#" target="_blank">
-                    <img src="images/projects/project6.webp" alt="project6" class="project__img"/>
-                        <div class="project__metadata">
-                            <h3 class="project__title">Project #6</h3>
-                            <p>Clone Coding with HTML, CSS</p>
-                        </div>
-                    </a>
-                </li>
-                <li class="project" data-type="mobile">
-                    <a href="#" target="_blank">
-                    <img src="images/projects/project7.webp" alt="project7" class="project__img"/>
-                        <div class="project__metadata">
-                            <h3 class="project__title">Project #7</h3>
-                            <p>Clone Coding with HTML, CSS</p>
-                        </div>
-                    </a>
-                </li>
-                <li class="project" data-type="mobile">
-                    <a href="#" target="_blank">
-                    <img src="images/projects/project8.webp" alt="project8" class="project__img">
-                        <div class="project__metadata">
-                            <h3 class="project__title">Project #8</h3>
-                            <p>Clone Coding with HTML, CSS</p>
-                        </div>
-                    </a>
-                </li>
-            </ul>
+                <p class="description">MANGO ENGINEERING</p>
+                <ul class="engineering-nav" aria-label="엔지니어링 작업공간 바로가기">
+                    <li><a class="all" href="https://mango-engineering-workspace.buddingmeringue512.chatgpt.site/#home" target="_blank" rel="noopener noreferrer">All</a></li>
+                    <li><a href="https://mango-engineering-workspace.buddingmeringue512.chatgpt.site/#parking" target="_blank" rel="noopener noreferrer">기계식주차기</a></li>
+                    <li><a href="https://mango-engineering-workspace.buddingmeringue512.chatgpt.site/#elevator" target="_blank" rel="noopener noreferrer">승강기</a></li>
+                    <li><a href="https://mango-engineering-workspace.buddingmeringue512.chatgpt.site/#plc" target="_blank" rel="noopener noreferrer">PLC · 전기</a></li>
+                </ul>
+                <ul class="engineering-cards">
+                    <li>
+                        <a class="engineering-card" href="https://mango-engineering-workspace.buddingmeringue512.chatgpt.site/#parking" target="_blank" rel="noopener noreferrer">
+                            <span class="engineering-icon" aria-hidden="true"><i class="fa-solid fa-car"></i></span>
+                            <h3>기계식주차기</h3>
+                            <p>타워식 · 수직순환식 · 평면왕복식 · 카리프트</p>
+                            <span class="engineering-open">자료실 열기</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="engineering-card" href="https://mango-engineering-workspace.buddingmeringue512.chatgpt.site/#elevator" target="_blank" rel="noopener noreferrer">
+                            <span class="engineering-icon" aria-hidden="true"><i class="fa-solid fa-elevator"></i></span>
+                            <h3>승강기</h3>
+                            <p>현대 · TK Elevator · OTIS · 회로도 및 매뉴얼</p>
+                            <span class="engineering-open">자료실 열기</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="engineering-card" href="https://mango-engineering-workspace.buddingmeringue512.chatgpt.site/#plc" target="_blank" rel="noopener noreferrer">
+                            <span class="engineering-icon" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span>
+                            <h3>PLC · 전기</h3>
+                            <p>LS XG5000 · 인버터 · 센서 · 래더 프로그램</p>
+                            <span class="engineering-open">자료실 열기</span>
+                        </a>
+                    </li>
+                </ul>
             </div>
         </section>
         <!-- Testimonial -->
