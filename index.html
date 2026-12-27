@@ -79,11 +79,45 @@
         <!-- Home -->
         <section id="home">
             <div class="home__container">
-                <img class="home__img"src="images/profile.png" alt="profile">
-                <h2 class="home__title">Hello <br/>I&#39;m 
-                    <strong class="home__title--strong">Front-end</strong> developer, Joong<h2>
-                <p class="home__description">A software engineer currently residing in Seoul, Korea</p>
-                <a class="home__contact"href="#contact">Contact Me</a>
+                <!-- 엔지니어 소개와 프로필 사진 -->
+                <div class="home__hero">
+                    <div class="home__intro">
+                        <p class="home__greeting">Hello, I&#39;m Joong.</p>
+                        <h2 class="home__title">Maintenance<br/>
+                            <strong class="home__title--strong">Engineer.</strong>
+                        </h2>
+                        <p class="home__description">설비의 원리를 이해하고,<br/>고장의 근본 원인을 찾아갑니다.</p>
+
+                        <!-- My work와 Contact 섹션으로 이동 -->
+                        <div class="home__actions">
+                            <a class="home__work" href="#work">My work</a>
+                            <a class="home__contact" href="#contact">Contact</a>
+                        </div>
+                    </div>
+
+                    <!-- 기존 프로필 사진 유지 -->
+                    <div class="home__portrait">
+                        <div class="home__portrait__frame">
+                            <img class="home__img" src="images/profile.png" alt="Joong 프로필 사진">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 핵심 기술 분야 -->
+                <ul class="home__fields">
+                    <li class="home__field">
+                        <strong>Mechanical</strong>
+                        <p>기계설비 유지보수</p>
+                    </li>
+                    <li class="home__field">
+                        <strong>Electrical</strong>
+                        <p>전기제어 시스템</p>
+                    </li>
+                    <li class="home__field">
+                        <strong>Automation</strong>
+                        <p>PLC 및 자동화</p>
+                    </li>
+                </ul>
             </div>
         </section>
         <!-- About -->

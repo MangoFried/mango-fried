@@ -167,17 +167,17 @@ button:focus {
   background-image: var(--home-bg-svg);
   background-attachment: fixed;
   color: var(--color-text);
-  padding: 5rem 1rem;
-  padding-top: 7rem;
-  text-align: center;
+  padding: 8rem 2rem 6.5rem;
+  text-align: left;
 }
 
+/* 홈 하단의 기존 물결 모양 유지 */
 #home::after {
   content: '';
   position: absolute;
   bottom: 0;
   left: 0;
-  width: calc(105% + 1.3px);
+  width: 100%;
   height: 65px;
   overflow: hidden;
   line-height: 0;
@@ -187,48 +187,144 @@ button:focus {
   -webkit-mask: var(--divider-multi-wave);
 }
 
-
-.home__img {
-  width: 250px;
-  height: 250px;
-  object-fit: cover;
-  border: 3px solid var(--color-accent);
-  border-radius: 100%;
+/* 소개와 프로필 사진을 좌우로 배치 */
+.home__container {
+  max-width: var(--size-max-width);
+  margin: auto;
 }
 
-.home__title {
-  font-size: 2.5rem;
+.home__hero {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding: 2rem 0 3.5rem;
+}
+
+.home__greeting {
+  color: #bdc9d4;
+  font-size: 1.15rem;
+  font-weight: 600;
   margin-bottom: 1rem;
 }
 
-/* 같은 레벨(태그)에서 스타일을 추가 넣고 싶을때 클래명앞에 -- 붙인다 */
-.home__title--strong {        
+.home__title {
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.4rem;
+}
+
+/* 강조할 직무명은 기존 하늘색 사용 */
+.home__title--strong {
   color: var(--color-accent);
 }
 
 .home__description {
-  font-size: 1.3rem;
+  color: #b0bccb;
+  font-size: 1.25rem;
+  line-height: 1.8;
+}
+
+/* 기존 프로필 사진과 원형 테두리 */
+.home__portrait {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.home__portrait__frame {
+  position: relative;
+  width: 280px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  padding: 10px;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+}
+
+/* 프로필 사진 우측 상단 강조선 */
+.home__portrait__frame::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 35%;
+  height: 35%;
+  border-top: 2px solid var(--color-accent);
+  border-right: 2px solid var(--color-accent);
+  pointer-events: none;
+}
+
+.home__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* 이동 버튼 */
+.home__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 1.8rem;
+}
+
+.home__work,
+.home__contact {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  font-weight: bold;
+  border: 1px solid var(--color-accent);
+  border-radius: 4px;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.home__work {
+  background-color: var(--color-accent);
+  color: var(--color-black);
 }
 
 .home__contact {
-  display: inline-block;
-  background-color: var(--color-accent);
-  color: var(--color-black);
-  margin: 2rem;
-  padding: 0.5rem 1rem;
-  font-weight: bold;
-  border-radius: 4px;
+  background-color: transparent;
+  color: var(--color-text);
+}
+
+.home__work:hover {
+  background-color: transparent;
+  color: var(--color-text);
 }
 
 .home__contact:hover {
-  background-color: transparent;
-  color: var(--color-text);
-  outline: 2px solid var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-black);
 }
-/* 모든 태그에 박스사이즈를 border-box로으로 설정하여 contact은 높이가 지정을 안한상태에서
-hover가 된 contact에서 추가 border 2px이 생겨 컨텐츠 사이즈가 다르게 나타남 */
-/* 해결방법 - 컨텐츠에 영향을 주지 않으면서 테두리를 적용하는방법
- border: ==>  outline:  */
+
+/* 핵심 기술 분야 세 가지를 가로로 배치 */
+.home__fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  border-top: 1px solid #25313e;
+  padding: 1.8rem 0 1rem;
+}
+
+.home__field {
+  border-left: 2px solid var(--color-accent);
+  padding-left: 1rem;
+}
+
+.home__field strong {
+  font-size: 1.1rem;
+}
+
+.home__field p {
+  color: #aab6c3;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
 
 /* About */
 .majors {
@@ -615,12 +711,61 @@ hover가 된 contact에서 추가 border 2px이 생겨 컨텐츠 사이즈가 �
   .header__nav {
       width: 100%;
   }
+  /* 모바일에서도 소개와 사진을 나란히 배치 */
   #home {
-      padding-bottom: 3rem;
+      padding: 6.5rem 1.2rem 5rem;
   }
+
+  .home__hero {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 1rem;
+      padding: 1.5rem 0 2.3rem;
+  }
+
   .home__title {
-      font-size: 2.5rem;
+      font-size: clamp(1.35rem, 6vw, 2.5rem);
       margin-bottom: 1rem;
+  }
+
+  .home__greeting {
+      font-size: 0.9rem;
+  }
+
+  .home__description {
+      font-size: 0.95rem;
+  }
+
+  .home__portrait__frame {
+      width: 190px;
+      padding: 6px;
+  }
+
+  .home__actions {
+      gap: 8px;
+      margin-top: 1.2rem;
+  }
+
+  .home__work,
+  .home__contact {
+      font-size: 0.85rem;
+      padding: 0.5rem 0.8rem;
+  }
+
+  .home__fields {
+      gap: 10px;
+      padding-top: 1.2rem;
+  }
+
+  .home__field {
+      padding-left: 0.5rem;
+  }
+
+  .home__field strong {
+      font-size: 0.85rem;
+  }
+
+  .home__field p {
+      font-size: 0.75rem;
   }
 
   .majors {
