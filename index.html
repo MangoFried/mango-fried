@@ -24,7 +24,7 @@
     </script>
     <!-- TypeIt -->
     <!-- CSS 연결 -->
-    <link rel="stylesheet" href="css/style.css?v=db93257">
+    <link rel="stylesheet" href="css/style.css?v=d5f627c">
     <style>
         #work { scroll-margin-top: 70px; }
         #work .engineering-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 2rem 0 2.4rem; }
@@ -214,90 +214,91 @@
         <section id="skills" class="section">
             <div class="max-container">
                 <h2 class="title">My Skills</h2>
-                <p class="description">Skills & Attributes</p>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis ad repellat magni nisi necessitatibus, omnis
-                    asperiores doloremque maiores architecto corporis ipsum sapiente dolor eum facere beatae numquam dolorem et ea.
-                </p>
+                <p class="description">Skills &amp; Attributes</p>
+                <p class="skills__intro">현장에서 쌓아온 경험을 바탕으로 설비를 이해하고, 문제를 분석하며 기술 역량을 키워가고 있습니다.</p>
+
                 <div class="skills__container">
-                    <section class="skills__container__coding">
-                        <h3 class="skills__title">Coding Skills</h3>
+                    <!-- 기술 역량: 현장 실무와 학습 중인 기술 구분 -->
+                    <section class="skills__container__technical">
+                        <h3 class="skills__title">Technical Skills</h3>
                         <ul>
-                            <li class="bar">
-                                <div class="bar__metadata">
-                                    <span>HTML</span>
-                                    <span>90%</span>
+                            <li class="skills__item">
+                                <i class="fa-solid fa-gear skills__icon" aria-hidden="true"></i>
+                                <div class="skills__item__text">
+                                    <strong>기계설비 점검 및 정비</strong>
+                                    <p>구동부, 브레이크, 체인 및 유압설비 상태 확인</p>
                                 </div>
-                                <div class="bar__bg">
-                                    <div class="bar__value" style="width: 90%"></div>
-                                </div>
+                                <span class="skills__status">현장 실무</span>
                             </li>
-                            <li class="bar">
-                                <div class="bar__metadata">
-                                    <span>CSS</span>
-                                    <span>85%</span>
+                            <li class="skills__item">
+                                <i class="fa-solid fa-bolt skills__icon" aria-hidden="true"></i>
+                                <div class="skills__item__text">
+                                    <strong>전기회로 분석</strong>
+                                    <p>제어회로, 전원 계통, 접점 및 신호 흐름 분석</p>
                                 </div>
-                                <div class="bar__bg">
-                                    <div class="bar__value" style="width: 85%"></div>
-                                </div>
+                                <span class="skills__status">현장 실무</span>
                             </li>
-                            <li class="bar">
-                                <div class="bar__metadata">
-                                    <span>JavaScript</span>
-                                    <span>80%</span>
+                            <li class="skills__item">
+                                <i class="fa-solid fa-magnifying-glass skills__icon" aria-hidden="true"></i>
+                                <div class="skills__item__text">
+                                    <strong>고장 진단 및 전기 계측</strong>
+                                    <p>측정값과 도면을 활용한 고장 원인 및 범위 분석</p>
                                 </div>
-                                <div class="bar__bg">
-                                    <div class="bar__value" style="width: 80%"></div>
-                                </div>
+                                <span class="skills__status">현장 실무</span>
                             </li>
-                            <li class="bar">
-                                <div class="bar__metadata">
-                                    <span>TypeScript</span>
-                                    <span>70%</span>
+                            <li class="skills__item">
+                                <i class="fa-solid fa-microchip skills__icon" aria-hidden="true"></i>
+                                <div class="skills__item__text">
+                                    <strong>PLC 제어 및 래더 분석</strong>
+                                    <p>입출력 신호 모니터링, 디바이스 추적</p>
                                 </div>
-                                <div class="bar__bg">
-                                    <div class="bar__value" style="width: 70%"></div>
-                                </div>
+                                <span class="skills__status skills__status--learning">실무·학습</span>
                             </li>
-                            <li class="bar">
-                                <div class="bar__metadata">
-                                    <span>React</span>
-                                    <span>65%</span>
+                            <li class="skills__item">
+                                <i class="fa-solid fa-wave-square skills__icon" aria-hidden="true"></i>
+                                <div class="skills__item__text">
+                                    <strong>인버터 및 구동 시스템</strong>
+                                    <p>운전 상태, 에러코드 및 제어 신호 확인</p>
                                 </div>
-                                <div class="bar__bg">
-                                    <div class="bar__value" style="width: 65%"></div>
-                                </div>
+                                <span class="skills__status skills__status--learning">실무·학습</span>
                             </li>
-                            <li class="bar">
-                                <div class="bar__metadata">
-                                    <span>NodeJs</span>
-                                    <span>58%</span>
+                            <li class="skills__item">
+                                <i class="fa-solid fa-file-lines skills__icon" aria-hidden="true"></i>
+                                <div class="skills__item__text">
+                                    <strong>기술 문서 및 매뉴얼 활용</strong>
+                                    <p>제조사 도면, 정비 매뉴얼 및 고장 이력 관리</p>
                                 </div>
-                                <div class="bar__bg">
-                                    <div class="bar__value" style="width: 58%"></div>
-                                </div>
+                                <span class="skills__status">현장 실무</span>
                             </li>
                         </ul>
                     </section>
+
+                    <!-- 현장에서 활용하는 도구 -->
                     <section class="skills__container__tools">
                         <h3 class="skills__title">Tools</h3>
                         <ul>
-                            <li>Visulal Studio Code</li>
-                            <li>IntelliJ</li>
-                            <li>Android studio Code</li>
-                            <li>IOS development tools</li>
+                            <li class="skills__tool"><strong>Digital Multimeter</strong><span>전압 · 저항 · 도통 확인</span></li>
+                            <li class="skills__tool"><strong>Insulation Tester</strong><span>절연저항 측정</span></li>
+                            <li class="skills__tool"><strong>XG5000 / MASTER-K</strong><span>PLC 분석</span></li>
+                            <li class="skills__tool"><strong>Technical Manuals</strong><span>도면 · 기술자료</span></li>
+                            <li class="skills__tool"><strong>VS Code / GitHub</strong><span>기술 기록 · 웹 개발</span></li>
                         </ul>
                     </section>
-                    <section class="skills__container__etc">
-                        <h3 class="skills__title">Etc</h3>
-                        <ul>
-                            <li>Git</li>
-                            <li>Scrum Master</li>
-                            <li>Math</li>
+
+                    <!-- 현장 고장 분석 과정 -->
+                    <section class="skills__container__troubleshooting">
+                        <h3 class="skills__title">Troubleshooting</h3>
+                        <ul class="skills__workflow">
+                            <li>고장 증상 및 현장 상태 파악</li>
+                            <li>도면 및 제조사 매뉴얼 분석</li>
+                            <li>계측을 통한 원인 범위 축소</li>
+                            <li>원인 확인 및 정상 작동 검증</li>
+                            <li>고장 사례 기록 및 재발 방지</li>
                         </ul>
                     </section>
                 </div>
             </div>
-            </section>
+        </section>
         <!-- Work -->
         <section id="work" class="section">
             <div class="max-container">
