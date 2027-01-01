@@ -4,10 +4,12 @@ function addLights(section) {
   layer.className = 'glow-layer';
   layer.setAttribute('aria-hidden','true');
   section.prepend(layer);
-  for(let i=0;i<24;i++){
+  const contact = section.id === 'contact';
+  const desktop = innerWidth > 768 && !contact;
+  for(let i=0;i<(desktop ? 38 : 24);i++){
     const dot = document.createElement('i');
-    const size = i%6===0 ? 44 : 8+i%5*3;
-    dot.style.cssText = 'width:'+size+'px;height:'+size+'px;left:'+((i*37+4)%99)+'%;top:'+((i*53+7)%98)+'%;color:'+['#43eee8','#9382ff','#4399ff'][i%3];
+    const size = desktop ? (i%5===0 ? 55 : 12+i%4*4) : i%6===0 ? 44 : 8+i%5*3;
+    dot.style.cssText = 'width:'+size+'px;height:'+size+'px;left:'+((i*37+4)%99)+'%;top:'+((contact ? i*53+7 : i*43+i*i+7)%98)+'%;color:'+['#43eee8','#9382ff','#4399ff'][i%3];
     layer.append(dot);
   }
   return layer;
@@ -19,9 +21,12 @@ function moveLights(){
   for(const layer of layers){
     const box=layer.getBoundingClientRect();
     if(box.bottom<0 || box.top>innerHeight) continue;
+    const contact = layer.parentElement.id === 'contact';
+    const x = contact ? offsetX * 44 / 98 : offsetX;
+    const y = contact ? offsetY * 34 / 74 : offsetY;
     Array.from(layer.children).forEach((dot,i)=>{
       const depth=(i%5+1)/5;
-      dot.style.transform='translate('+offsetX*depth+'px,'+(offsetY-box.top*.09)*depth+'px)';
+      dot.style.transform='translate('+x*depth+'px,'+(y-box.top*.09)*depth+'px)';
     });
   }
 }
@@ -30,8 +35,8 @@ function scheduleLights(){
 }
 window.addEventListener('pointermove',event=>{
   if(event.pointerType==='touch')return;
-  offsetX=(event.clientX/innerWidth-.5)*44;
-  offsetY=(event.clientY/innerHeight-.5)*34;
+  offsetX=(event.clientX/innerWidth-.5)*98;
+  offsetY=(event.clientY/innerHeight-.5)*74;
   scheduleLights();
 });
 window.addEventListener('scroll',scheduleLights,{passive:true});

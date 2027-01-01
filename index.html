@@ -24,7 +24,7 @@
     </script>
     <!-- TypeIt -->
     <!-- CSS 연결 -->
-    <link rel="stylesheet" href="css/style.css?v=glow20270101">
+    <link rel="stylesheet" href="css/style.css?v=skills-v3">
     <style>
         #work { scroll-margin-top: 70px; }
         #work .engineering-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 2rem 0 2.4rem; }
@@ -51,6 +51,7 @@
     <!-- 자바스크립트 연결 defer 추가 html문서 다음 스크립트 실행 -->
     <script type="module" src="src/main.js" defer></script>
     <script type="module" src="src/active_menu.js" defer></script>
+    <script type="module" src="src/skills.js?v=skills-v3"></script>
 </head>
 
 <body>
@@ -211,94 +212,58 @@
             </div>
         </section>
         <!-- Skills -->
-        <section id="skills" class="section">
-            <div class="max-container">
-                <h2 class="title">My Skills</h2>
-                <p class="description">Skills &amp; Attributes</p>
-                <p class="skills__intro">현장에서 쌓아온 경험을 바탕으로 설비를 이해하고, 문제를 분석하며 기술 역량을 키워가고 있습니다.</p>
+        <section id="skills" class="section"><svg class="edge bottom" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#050a13" d="M0 64V48H865L919 12H1440V64Z"/>
+  <path stroke="#34bddc" stroke-opacity=".42" d="M550 40H862L916 4H1440"/>
+  <path stroke="#2dd6f4" stroke-width="2" d="M813 40H862L916 4H963"/>
+</svg><svg class="edge top" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="white" d="M0 0H1440V12H533L476 48H0Z"/>
+  <path stroke="#34bddc" stroke-opacity=".42" d="M0 56H479L536 20H720"/>
+  <path stroke="#2dd6f4" stroke-width="2" d="M420 56H479L536 20H570"/>
+</svg>
+  <div class="skill-wrap">
+    <h2 class="title">My Skills</h2>
+    <p class="lead">승강기와 기계식주차기를 점검하며 쌓은 기술입니다.</p>
+    <div class="skill-grid">
+      <article class="summary">
+        <h3>Technical Skills</h3>
+        <div class="ring" role="img" aria-label="기술 6개 중 현장 실무 4개, 실무와 학습 병행 2개">
+          <svg class="dial" viewBox="0 0 200 200" aria-hidden="true">
+ <circle cx="100" cy="100" r="98" stroke="#62849b" pathLength="360" stroke-dasharray="1 2"/>
+ <circle cx="100" cy="100" r="94" stroke="#9fc6dd" stroke-width="3" pathLength="360" stroke-dasharray="1 29"/>
+ <circle cx="100" cy="100" r="71" stroke="#2a485c"/>
+ <circle cx="100" cy="100" r="65" fill="#071623" stroke="#1d3549"/>
+<circle class="arc" cx="100" cy="100" r="82" stroke="#22d1f3" pathLength="360" stroke-dasharray="55 305" transform="rotate(-87.5 100 100)"/>
+<circle class="arc" cx="100" cy="100" r="82" stroke="#22d1f3" pathLength="360" stroke-dasharray="55 305" transform="rotate(-27.5 100 100)"/>
+<circle class="arc" cx="100" cy="100" r="82" stroke="#22d1f3" pathLength="360" stroke-dasharray="55 305" transform="rotate(32.5 100 100)"/>
+<circle class="arc" cx="100" cy="100" r="82" stroke="#22d1f3" pathLength="360" stroke-dasharray="55 305" transform="rotate(92.5 100 100)"/>
+<circle class="arc" cx="100" cy="100" r="82" stroke="#ffc36b" pathLength="360" stroke-dasharray="55 305" transform="rotate(152.5 100 100)"/>
+<circle class="arc" cx="100" cy="100" r="82" stroke="#ffc36b" pathLength="360" stroke-dasharray="55 305" transform="rotate(212.5 100 100)"/>
+</svg>
+ <div><svg></svg><b></b><span></span></div>
+ </div>
+ <div class="key"><span>현장 실무 <b>4</b></span><span>실무·학습 <b>2</b></span></div>
+      </article>
+      <article class="fields">
+        <h3>Skills &amp; Tools</h3>
+        <div class="choices">
+          <button aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M21 7a6 6 0 0 1-8 7L6 21a2.2 2.2 0 0 1-3-3l7-7a6 6 0 0 1 7-8l-4 4 4 4Z"/></svg>기계설비 정비</button>
+          <button><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg>전기회로 분석</button>
+          <button><svg viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0H3Zm9-4 5-6M5 12h2m5-7v2m5 5h2"/><circle cx="12" cy="14" r="1"/></svg>고장 진단·계측</button>
+          <button><svg viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H5V2h1Zm8 0v6h5M9 12h6m-6 4h5"/></svg>도면·기술 문서</button>
+          <button class="study"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>PLC·래더 분석</button>
+          <button class="study"><svg viewBox="0 0 24 24"><path d="M2 13h4V5h6v14h6v-6h4"/></svg>인버터·구동</button>
+        </div>
+        <div class="info" aria-live="polite">
+          <strong>기계설비 정비</strong><small>현장 실무</small>
+          <p>구동부와 브레이크, 체인, 유압설비의 상태를 점검합니다.</p>
+          <div>제조사 정비 매뉴얼 · 설비 도면</div>
+        </div>
+      </article>
+    </div>
 
-                <div class="skills__container">
-                    <!-- 기술 역량: 현장 실무와 학습 중인 기술 구분 -->
-                    <section class="skills__container__technical">
-                        <h3 class="skills__title">Technical Skills</h3>
-                        <ul>
-                            <li class="skills__item">
-                                <i class="fa-solid fa-gear skills__icon" aria-hidden="true"></i>
-                                <div class="skills__item__text">
-                                    <strong>기계설비 점검 및 정비</strong>
-                                    <p>구동부, 브레이크, 체인 및 유압설비 상태 확인</p>
-                                </div>
-                                <span class="skills__status">현장 실무</span>
-                            </li>
-                            <li class="skills__item">
-                                <i class="fa-solid fa-bolt skills__icon" aria-hidden="true"></i>
-                                <div class="skills__item__text">
-                                    <strong>전기회로 분석</strong>
-                                    <p>제어회로, 전원 계통, 접점 및 신호 흐름 분석</p>
-                                </div>
-                                <span class="skills__status">현장 실무</span>
-                            </li>
-                            <li class="skills__item">
-                                <i class="fa-solid fa-magnifying-glass skills__icon" aria-hidden="true"></i>
-                                <div class="skills__item__text">
-                                    <strong>고장 진단 및 전기 계측</strong>
-                                    <p>측정값과 도면을 활용한 고장 원인 및 범위 분석</p>
-                                </div>
-                                <span class="skills__status">현장 실무</span>
-                            </li>
-                            <li class="skills__item">
-                                <i class="fa-solid fa-microchip skills__icon" aria-hidden="true"></i>
-                                <div class="skills__item__text">
-                                    <strong>PLC 제어 및 래더 분석</strong>
-                                    <p>입출력 신호 모니터링, 디바이스 추적</p>
-                                </div>
-                                <span class="skills__status skills__status--learning">실무·학습</span>
-                            </li>
-                            <li class="skills__item">
-                                <i class="fa-solid fa-wave-square skills__icon" aria-hidden="true"></i>
-                                <div class="skills__item__text">
-                                    <strong>인버터 및 구동 시스템</strong>
-                                    <p>운전 상태, 에러코드 및 제어 신호 확인</p>
-                                </div>
-                                <span class="skills__status skills__status--learning">실무·학습</span>
-                            </li>
-                            <li class="skills__item">
-                                <i class="fa-solid fa-file-lines skills__icon" aria-hidden="true"></i>
-                                <div class="skills__item__text">
-                                    <strong>기술 문서 및 매뉴얼 활용</strong>
-                                    <p>제조사 도면, 정비 매뉴얼 및 고장 이력 관리</p>
-                                </div>
-                                <span class="skills__status">현장 실무</span>
-                            </li>
-                        </ul>
-                    </section>
-
-                    <!-- 현장에서 활용하는 도구 -->
-                    <section class="skills__container__tools">
-                        <h3 class="skills__title">Tools</h3>
-                        <ul>
-                            <li class="skills__tool"><strong>Digital Multimeter</strong><span>전압 · 저항 · 도통 확인</span></li>
-                            <li class="skills__tool"><strong>Insulation Tester</strong><span>절연저항 측정</span></li>
-                            <li class="skills__tool"><strong>XG5000 / MASTER-K</strong><span>PLC 분석</span></li>
-                            <li class="skills__tool"><strong>Technical Manuals</strong><span>도면 · 기술자료</span></li>
-                            <li class="skills__tool"><strong>VS Code / GitHub</strong><span>기술 기록 · 웹 개발</span></li>
-                        </ul>
-                    </section>
-
-                    <!-- 현장 고장 분석 과정 -->
-                    <section class="skills__container__troubleshooting">
-                        <h3 class="skills__title">Troubleshooting</h3>
-                        <ul class="skills__workflow">
-                            <li>고장 증상 및 현장 상태 파악</li>
-                            <li>도면 및 제조사 매뉴얼 분석</li>
-                            <li>계측을 통한 원인 범위 축소</li>
-                            <li>원인 확인 및 정상 작동 검증</li>
-                            <li>고장 사례 기록 및 재발 방지</li>
-                        </ul>
-                    </section>
-                </div>
-            </div>
-        </section>
+  </div>
+</section>
         <!-- Work -->
         <section id="work" class="section">
             <div class="max-container">
@@ -340,7 +305,8 @@
             </div>
         </section>
         <!-- Testimonial -->
-        <section id="testimonial" class="section max-container" >
+        <section id="testimonial" class="section">
+            <div class="max-container">
             <h2 class="title">Testimonial</h2>
             <p class="description">See what they say about me</p>
             <ul class="testimonials">
@@ -375,6 +341,7 @@
                     </div>
                 </li>
             </ul>
+            </div>
         </section>
         <!-- Arrow up -->
         <aside>
@@ -403,6 +370,6 @@
             <p>👀Dream Coding Joong - All rights reserved</p>
         </div>
     </footer>
-<script type="module" src="src/glow.js"></script></body>
+<script type="module" src="src/glow.js?v=skills-v3"></script></body>
 
 </html>

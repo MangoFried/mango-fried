@@ -545,178 +545,6 @@ button:focus {
   color: var(--color-text);
 }
 
-#skills::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 40px;
-    overflow: hidden;
-    line-height: 0;
-    transform: rotate(180deg);
-    background-color: var(--color-primary);
-    mask: var(--divider-single-triangle);
-    -webkit-mask: var(var(--divider-single-triangle))
-  }
-
-
-/* 기술 역량과 도구를 좌우로 배치 */
-.skills__intro {
-  color: #cbd4df;
-  margin: 1rem 0;
-  line-height: 1.7;
-  word-break: keep-all;
-}
-
-.skills__container {
-  display: grid;
-  grid-template-columns: 6fr 4fr;
-  gap: 1rem;
-  margin: 2rem 0;
-  text-align: start;
-}
-
-/* 공통 카드 디자인 */
-.skills__container__technical,
-.skills__container__tools,
-.skills__container__troubleshooting {
-  min-width: 0;
-  background-color: var(--color-primary);
-  padding: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 11px;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.27);
-}
-
-.skills__container__technical {
-  grid-row: span 2;
-}
-
-.skills__container__troubleshooting {
-  background-color: #101824;
-}
-
-.skills__title {
-  color: var(--color-accent);
-  margin-bottom: 1.2rem;
-  font-size: 1.3rem;
-}
-
-/* 기술 목록 */
-.skills__item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid #283541;
-}
-
-.skills__item:first-child {
-  padding-top: 0;
-}
-
-.skills__item:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.skills__icon {
-  display: grid;
-  place-items: center;
-  width: 35px;
-  height: 35px;
-  flex-shrink: 0;
-  border-radius: 7px;
-  color: var(--color-accent);
-  background-color: rgba(13, 189, 233, 0.08);
-  font-size: 1.2rem;
-}
-
-.skills__item__text {
-  flex: 1;
-  min-width: 0;
-  word-break: keep-all;
-}
-
-.skills__item__text strong {
-  font-size: 1rem;
-}
-
-.skills__item__text p {
-  color: #b7c3d1;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  margin-top: 0.3rem;
-}
-
-/* 숙련도 숫자 대신 현장 실무와 학습 구분 */
-.skills__status {
-  border: 1px solid rgba(13, 189, 233, 0.27);
-  background-color: rgba(13, 189, 233, 0.05);
-  color: var(--color-accent);
-  border-radius: 4px;
-  padding: 0.2rem 0.45rem;
-  font-size: 0.75rem;
-  white-space: nowrap;
-}
-
-.skills__status--learning {
-  color: #ffc272;
-  border-color: rgba(255, 194, 114, 0.27);
-  background-color: rgba(255, 194, 114, 0.05);
-}
-
-/* 현장 도구 */
-.skills__tool {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.65rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.skills__tool:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.skills__tool strong {
-  font-size: 0.9rem;
-}
-
-.skills__tool span {
-  font-size: 0.75rem;
-  color: #b9c6d2;
-  text-align: end;
-  word-break: keep-all;
-}
-
-/* 고장 분석 과정 */
-.skills__workflow li {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.85rem;
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-.skills__workflow li:last-child {
-  margin-bottom: 0;
-}
-
-.skills__workflow li::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background-color: var(--color-accent);
-  box-shadow: 0 0 0 4px rgba(13, 189, 233, 0.1);
-}
-
 /* Work */
 
 #work {
@@ -829,7 +657,13 @@ button:focus {
 }
 
 
-/* Testimonial */
+/* Testimonial 배경은 화면 전체를 흰색으로 유지 */
+#testimonial {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  color-scheme: light;
+}
+
 
 .testimonials {
   margin: 3rem;
@@ -1042,21 +876,6 @@ button:focus {
       grid-template-columns: 1fr;
   }
 
-  /* 모바일 기술 카드는 세로로 배치 */
-  .skills__container {
-      grid-template-columns: 1fr;
-  }
-
-  .skills__container__technical {
-      grid-row: auto;
-  }
-
-  .skills__container__technical,
-  .skills__container__tools,
-  .skills__container__troubleshooting {
-      padding: 1rem;
-  }
-
   .categories {
       flex-direction: column;
   }
@@ -1091,7 +910,7 @@ button:focus {
 html,body {max-width:100%; overflow-x:clip}
 #home,#skills,#work,#contact {isolation:isolate; overflow:clip}
 .header {z-index:10}
-.home__hero>*,.home__fields>*,.projects>*,.majors>*,.testimonial>*,.skills__container>* {min-width:0; overflow-wrap:anywhere}
+.home__hero>*,.home__fields>*,.projects>*,.majors>*,.testimonial>* {min-width:0; overflow-wrap:anywhere}
 .home__actions,.categories,.footer__links {flex-wrap:wrap}
 .home__field strong {font-size:clamp(.76rem,2.8vw,1.35rem)}
 img {max-width:100%}
@@ -1113,3 +932,136 @@ img {max-width:100%}
 .glow-layer i {position:absolute;border-radius:50%;background:radial-gradient(circle,currentColor,transparent 70%);opacity:.48;filter:blur(1.5px)}
 @media(prefers-reduced-motion:reduce){.glow-layer{display:none}}
 #work{position:relative}
+
+/* 모바일에서 구분선이 반복되지 않도록 조정 */
+@media screen and (max-width: 768px) {
+  /* 홈 물결은 화면 너비에 맞춰 한 번만 표시 */
+  #home::after {
+    height: clamp(32px, 10vw, 65px);
+    bottom: -1px;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+}
+/* 기술 구성과 선택한 항목의 상세 내용 */
+#skills {padding:6.6rem 5% 6rem; background:radial-gradient(ellipse at 20% 38%,#14314666,transparent 51%),#1b1e26}
+.skill-wrap {max-width:1040px;margin:auto}
+#skills .title {margin:0;font-size:clamp(2rem,4vw,3rem);line-height:1.2}
+#skills .lead {margin:12px 0 30px;color:#c6d3df;word-break:keep-all;line-height:1.65}
+.skill-grid {display:grid;grid-template-columns:34fr 66fr;gap:18px}
+.skill-wrap article {padding:25px 28px;background:#080e19f5;border:1px solid #2a3544;border-radius:16px;text-align:left;box-shadow:0 12px 30px #03081229}
+.skill-wrap h3 {font-size:20px;margin:0 0 20px;color:#18c8ef;font-weight:600}
+.summary {display:flex;flex-direction:column}
+.ring {display:grid;place-items:center;width:min(100%,214px);margin:auto;position:relative}
+.ring svg {fill:none;width:100%;height:auto}
+.ring div {position:absolute;color:#a3b5c7;text-align:center;font-size:14px}
+.ring b {display:block;font-size:54px;line-height:1.2;color:white;font-weight:600}
+.key {display:flex;justify-content:space-evenly;gap:10px;margin-top:20px;font-size:14px;color:#c0ccda}
+.key span:before {content:'';display:inline-block;background:#16c9f3;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.key span+span:before {background:#ffc36b}
+.key b {color:white;margin-left:4px}
+.choices {display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.choices button {--tone:#22d1f3;display:flex;align-items:center;gap:10px;padding:17px 12px;background:#121c2a;color:#e6eff7;border:1px solid #233142;border-radius:9px;font:600 15px 'Open Sans',sans-serif;transition:.25s}
+.choices .study {--tone:#ffc36b}
+.choices svg {width:23px;fill:none;stroke:var(--tone);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.choices button:hover,.choices button[aria-pressed=true] {border-color:var(--tone);background:#152939}
+.choices .study[aria-pressed=true] {background:#2a221a}
+.info {margin-top:22px;border-top:1px solid #27313e;padding-top:18px;line-height:1.55;word-break:keep-all}
+.info strong {font-size:18px}
+.info small {margin-left:12px;color:#21ceef}
+.info p {margin:6px 0;color:#d1dae7;font-size:15px}
+.info div {color:#9daec2;font-size:14px}
+@media(max-width:1060px){
+  .choices button {flex-direction:column;padding:12px 3px;font-size:14px}
+  .skill-wrap article {padding:20px}
+}
+@media(max-width:820px){
+  #skills {padding:6rem 16px 5rem}
+  .skill-grid {grid-template-columns:1fr;gap:14px}
+  .summary {display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .summary h3 {grid-column:span 2}
+  .ring {width:min(100%,150px)}
+  .ring b {font-size:36px}
+  .key {flex-direction:column;margin:0 auto;gap:18px}
+}
+@media(max-width:540px){
+  .choices {grid-template-columns:repeat(2,1fr)}
+  .choices button {flex-direction:row;gap:6px;justify-content:center;font-size:13px}
+  .choices svg {width:18px}
+  .skill-wrap article {padding:16px}
+  .info {min-height:155px}
+}
+@media(max-width:360px){.choices button {flex-direction:column}}
+/* 데스크톱에서도 구슬이 천천히 떠다니도록 설정 */
+@media(min-width:769px) and (prefers-reduced-motion:no-preference){
+  :is(#home,#skills,#work) .glow-layer i {animation:float-light 9s ease-in-out infinite alternate;transition:transform .7s ease-out}
+  :is(#home,#skills,#work) .glow-layer i:nth-child(2n){animation-duration:13s;animation-direction:alternate-reverse}
+  :is(#home,#skills,#work) .glow-layer i:nth-child(3n){animation-delay:-5s}
+  @keyframes float-light {from{translate:-18px 12px;opacity:.35}to{translate:18px -16px;opacity:.75}}
+}
+
+/* 섹션마다 얕은 단차와 짧은 회로 선을 넣습니다. */
+#home::after {mask-repeat:no-repeat; -webkit-mask-repeat:no-repeat; mask-size:100% 100%;-webkit-mask-size:100% 100%;bottom:-1px}
+
+#skills,#work {position:relative}
+.edge {position:absolute;left:0;width:100%;height:clamp(32px,4.2vw,68px);pointer-events:none;z-index:0}
+.edge.top {top:-1px}
+.edge.bottom {bottom:-1px}
+.edge path:not(:first-child) {fill:none;vector-effect:non-scaling-stroke}
+#work {padding-top:5rem}
+
+#about .title,#work .title,#skills .title {position:relative}
+#about .title:before,#work .title:before,#skills .title:before {
+  content:'';display:block;width:46px;height:5px;margin:0 auto 14px;
+  background:linear-gradient(90deg,#12b8dd 55%,transparent 55% 63%,#12b8dda8 63% 82%,transparent 82% 90%,#12b8dd66 90%);
+  transform:skew(-34deg)
+}
+/* 기술 분야를 선택하면 계기판도 함께 바뀝니다. */
+#skills {background:radial-gradient(ellipse at 18% 35%,#10344775,transparent 53%),linear-gradient(115deg,#101926,#101521 70%,#111c2e);padding-block:clamp(105px,8vw,138px) clamp(74px,6vw,92px)}
+#skills:before {content:'';position:absolute;inset:0;background-image:linear-gradient(#8adfff0a 1px,transparent 1px),linear-gradient(90deg,#8adfff0a 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(transparent,#000 22%,#000 75%,transparent);z-index:-1}
+#skills .lead {color:#b1c5d6;margin-bottom:32px}
+#skills .glow-layer i {filter:blur(4px)}
+.skill-wrap {position:relative;max-width:1080px}
+.skill-grid {grid-template-columns:36fr 64fr;gap:0;border:1px solid #2d4356;border-radius:20px;overflow:hidden;background:linear-gradient(120deg,#0c1b29f5,#09111ef7 70%);box-shadow:0 24px 60px #01071150}
+.skill-wrap article {background:none;border:0;box-shadow:none;border-radius:0}
+.skill-wrap h3 {font-size:18px;letter-spacing:.01em;color:#ebf6ff}
+.skill-wrap .summary {background:radial-gradient(ellipse at center,#0f3b4b75,transparent 70%);border-right:1px solid #243949}
+.summary h3,.fields h3 {display:flex;align-items:center;gap:12px}
+.skill-wrap h3:before {content:'';height:14px;width:3px;background:#17cef0;box-shadow:0 0 12px #12cfee88}
+.ring {width:min(100%,232px);--tone:#20dbf8}
+.ring .dial {width:100%;overflow:visible}
+.dial .arc {stroke-width:8;opacity:.55;transition:opacity .3s,stroke-width .3s}
+.dial .arc.current {opacity:1;stroke-width:13;filter:drop-shadow(0 0 4px var(--tone))}
+.ring div {display:grid;justify-items:center;gap:6px;font-size:11px;letter-spacing:.12em;color:#a4bed0}
+.ring div svg {width:33px;stroke:var(--tone);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+.ring div b {font-size:15px;letter-spacing:0}
+.choices button {border-radius:10px;background:#101e2c;border-color:#273749;flex-direction:column;gap:11px;padding:15px 4px;font-size:14px;color:#c7d8e6}
+.choices button:hover {transform:translateY(-2px)}
+.choices button[aria-pressed=true] {color:white;background:linear-gradient(115deg,#0b3849,#10212e);box-shadow:inset 0 0 24px #1aeaff09}
+.choices .study[aria-pressed=true] {background:linear-gradient(115deg,#3a2c1c,#1c1b1b)}
+.choices button[aria-pressed=true] svg {filter:drop-shadow(0 0 5px var(--tone))}
+.info {padding-top:14px;margin-top:16px}
+.info strong {font-size:16px}
+.info div {font-size:13px;color:#97b9ce}
+@media(max-width:820px){
+  .skill-grid {grid-template-columns:1fr}
+  .skill-wrap .summary {border-right:0;border-bottom:1px solid #253a4b}
+  .ring {width:min(100%,185px)}
+  .ring div {font-size:9px;gap:4px}
+  .ring div b {font-size:12px}
+  .ring div svg {width:22px}
+  #skills {padding-block:88px 54px}
+}
+@media(max-width:540px){
+  .choices button {font-size:13px;padding:12px 2px;gap:7px}
+  .ring {width:100%}
+  .key {font-size:13px}
+  .info {min-height:130px}
+  #skills .lead {font-size:14px}
+  .arrow-up {right:14px;bottom:16px}
+}
+@media(max-width:360px){.ring div b{font-size:10px}.ring div svg{width:16px}}
+@media(prefers-reduced-motion:reduce){.choices button,.dial .arc {transition:none}}
