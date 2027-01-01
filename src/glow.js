@@ -1,43 +1,70 @@
-// 스크롤 또는 마우스가 움직일 때만 배경을 갱신합니다.
+// 어두운 섹션 안에만 구슬을 만듭니다.
+const desktop = matchMedia('(min-width: 769px)');
+const sections = document.querySelectorAll('#home, #skills, #work, #contact');
+const colors = ['#65c9da', '#b38be4', '#8189fb'];
+const layers = [];
+let mouseX = 0;
+let mouseY = 0;
+let frame = 0;
 function addLights(section) {
   const layer = document.createElement('div');
   layer.className = 'glow-layer';
-  layer.setAttribute('aria-hidden','true');
+  layer.setAttribute('aria-hidden', 'true');
   section.prepend(layer);
-  const contact = section.id === 'contact';
-  const desktop = innerWidth > 768 && !contact;
-  for(let i=0;i<(desktop ? 38 : 24);i++){
-    const dot = document.createElement('i');
-    const size = desktop ? (i%5===0 ? 55 : 12+i%4*4) : i%6===0 ? 44 : 8+i%5*3;
-    dot.style.cssText = 'width:'+size+'px;height:'+size+'px;left:'+((i*37+4)%99)+'%;top:'+((contact ? i*53+7 : i*43+i*i+7)%98)+'%;color:'+['#43eee8','#9382ff','#4399ff'][i%3];
-    layer.append(dot);
-  }
-  return layer;
+  layers.push(layer);
 }
-const layers = Array.from(document.querySelectorAll('#home,#skills,#work,#contact'),addLights);
-let offsetX=0,offsetY=0,frame=0;
-function moveLights(){
-  frame=0;
-  for(const layer of layers){
-    const box=layer.getBoundingClientRect();
-    if(box.bottom<0 || box.top>innerHeight) continue;
-    const contact = layer.parentElement.id === 'contact';
-    const x = contact ? offsetX * 44 / 98 : offsetX;
-    const y = contact ? offsetY * 34 / 74 : offsetY;
-    Array.from(layer.children).forEach((dot,i)=>{
-      const depth=(i%5+1)/5;
-      dot.style.transform='translate('+x*depth+'px,'+(y-box.top*.09)*depth+'px)';
+sections.forEach(addLights);
+
+// 구슬을 세 겹으로 배치하고 밝기와 크기는 고정합니다.
+function drawLights() {
+  layers.forEach((layer, sectionIndex) => {
+    layer.replaceChildren();
+    const count = desktop.matches ? 16 : 7;
+    for (let level = 0; level < 3; level++) {
+      const group = document.createElement('div');
+      group.className = 'orb-plane';
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('i');
+        const n = i + level * count + sectionIndex * 53;
+        const size = [7, 13, 21][level] + (n * 7 % 6);
+        dot.style.width = dot.style.height = size + 'px';
+        dot.style.left = (2 + (n * 37.7 + level * 11) % 95) + '%';
+        dot.style.top = (3 + (n * 29.3 + n * n * 1.37) % 93) + '%';
+        dot.style.color = colors[(i + level) % colors.length];
+        dot.style.opacity = [0.25, 0.33, 0.29][level];
+        group.append(dot);
+      }
+      layer.append(group);
+    }
+  });
+  scheduleLights();
+}
+
+// 화면에서 본문이 100px 이동할 때 각 층은 92px, 82px, 72px 이동합니다.
+function updateLights() {
+  frame = 0;
+  for (const layer of layers) {
+    const box = layer.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > innerHeight) continue;
+    const distance = innerHeight / 2 - box.top - box.height / 2;
+    Array.from(layer.children).forEach((group, level) => {
+      const x = mouseX * (level + 1) * 6;
+      const y = distance * [0.08, 0.18, 0.28][level] + mouseY * (level + 1) * 4;
+      group.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
     });
   }
 }
-function scheduleLights(){
-  if(!frame && !matchMedia('(prefers-reduced-motion: reduce)').matches) frame=requestAnimationFrame(moveLights);
+function scheduleLights() {
+  if (!frame) frame = requestAnimationFrame(updateLights);
 }
-window.addEventListener('pointermove',event=>{
-  if(event.pointerType==='touch')return;
-  offsetX=(event.clientX/innerWidth-.5)*98;
-  offsetY=(event.clientY/innerHeight-.5)*74;
+window.addEventListener('pointermove', event => {
+  if (event.pointerType === 'touch') return;
+  mouseX = event.clientX / innerWidth - 0.5;
+  mouseY = event.clientY / innerHeight - 0.5;
   scheduleLights();
 });
-window.addEventListener('scroll',scheduleLights,{passive:true});
-scheduleLights();
+window.addEventListener('scroll', scheduleLights, {passive:true});
+window.addEventListener('resize', scheduleLights);
+desktop.addEventListener('change', drawLights);
+
+drawLights();

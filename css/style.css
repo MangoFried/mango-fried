@@ -929,8 +929,14 @@ img {max-width:100%}
 .header__menu {margin-inline:0}
 }
 .glow-layer {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.glow-layer i {position:absolute;border-radius:50%;background:radial-gradient(circle,currentColor,transparent 70%);opacity:.48;filter:blur(1.5px)}
-@media(prefers-reduced-motion:reduce){.glow-layer{display:none}}
+/* 빛의 밝기를 고정하고 스크롤 위치에 맞춰 층 전체를 이동 */
+.orb-plane {position:absolute;inset:-12% 0}
+.glow-layer i {
+  position:absolute;
+  border-radius:50%;
+  background:radial-gradient(circle,currentColor 4%,transparent 70%);
+  filter:blur(1.3px);
+}
 #work{position:relative}
 
 /* 모바일에서 구분선이 반복되지 않도록 조정 */
@@ -995,14 +1001,6 @@ img {max-width:100%}
   .info {min-height:155px}
 }
 @media(max-width:360px){.choices button {flex-direction:column}}
-/* 데스크톱에서도 구슬이 천천히 떠다니도록 설정 */
-@media(min-width:769px) and (prefers-reduced-motion:no-preference){
-  :is(#home,#skills,#work) .glow-layer i {animation:float-light 9s ease-in-out infinite alternate;transition:transform .7s ease-out}
-  :is(#home,#skills,#work) .glow-layer i:nth-child(2n){animation-duration:13s;animation-direction:alternate-reverse}
-  :is(#home,#skills,#work) .glow-layer i:nth-child(3n){animation-delay:-5s}
-  @keyframes float-light {from{translate:-18px 12px;opacity:.35}to{translate:18px -16px;opacity:.75}}
-}
-
 /* 섹션마다 얕은 단차와 짧은 회로 선을 넣습니다. */
 #home::after {mask-repeat:no-repeat; -webkit-mask-repeat:no-repeat; mask-size:100% 100%;-webkit-mask-size:100% 100%;bottom:-1px}
 
@@ -1023,7 +1021,7 @@ img {max-width:100%}
 #skills {background:radial-gradient(ellipse at 18% 35%,#10344775,transparent 53%),linear-gradient(115deg,#101926,#101521 70%,#111c2e);padding-block:clamp(105px,8vw,138px) clamp(74px,6vw,92px)}
 #skills:before {content:'';position:absolute;inset:0;background-image:linear-gradient(#8adfff0a 1px,transparent 1px),linear-gradient(90deg,#8adfff0a 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(transparent,#000 22%,#000 75%,transparent);z-index:-1}
 #skills .lead {color:#b1c5d6;margin-bottom:32px}
-#skills .glow-layer i {filter:blur(4px)}
+
 .skill-wrap {position:relative;max-width:1080px}
 .skill-grid {grid-template-columns:36fr 64fr;gap:0;border:1px solid #2d4356;border-radius:20px;overflow:hidden;background:linear-gradient(120deg,#0c1b29f5,#09111ef7 70%);box-shadow:0 24px 60px #01071150}
 .skill-wrap article {background:none;border:0;box-shadow:none;border-radius:0}
