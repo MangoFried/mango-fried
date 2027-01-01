@@ -550,7 +550,7 @@ button:focus {
     position: absolute;
     bottom: 0;
     left: 0;
-    width: calc(123% + 1.3px);
+    width: 100%;
     height: 40px;
     overflow: hidden;
     line-height: 0;
@@ -901,7 +901,7 @@ button:focus {
     position: absolute;
     top: 0;
     left: 0;
-    width: calc(100% + 1.3px);
+    width: 100%;
     height: 100px;
     overflow: hidden;
     line-height: 0;
@@ -1086,3 +1086,30 @@ button:focus {
       right: 1.5rem;
   }
 }
+
+/* 화면 밖으로 나가는 장식만 자르고 내용은 줄바꿈 */
+html,body {max-width:100%; overflow-x:clip}
+#home,#skills,#work,#contact {isolation:isolate; overflow:clip}
+.header {z-index:10}
+.home__hero>*,.home__fields>*,.projects>*,.majors>*,.testimonial>*,.skills__container>* {min-width:0; overflow-wrap:anywhere}
+.home__actions,.categories,.footer__links {flex-wrap:wrap}
+.home__field strong {font-size:clamp(.76rem,2.8vw,1.35rem)}
+img {max-width:100%}
+@media(max-width:980px) and (min-width:769px){
+.header__menu {gap:0}
+.header__menu__item {padding:.4rem;font-size:.9rem}
+.home__title {font-size:clamp(2rem,5vw,3.5rem)}
+}
+@media(max-width:540px){
+.section {padding-inline:1rem}
+.home__hero {gap:.5rem;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.home__title {font-size:5.7vw}
+.home__field strong {font-size:clamp(.68rem,3vw,.92rem)}
+.home__field {padding-left:.25rem}
+.projects {grid-template-columns:minmax(0,1fr)}
+.header__menu {margin-inline:0}
+}
+.glow-layer {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.glow-layer i {position:absolute;border-radius:50%;background:radial-gradient(circle,currentColor,transparent 70%);opacity:.48;filter:blur(1.5px)}
+@media(prefers-reduced-motion:reduce){.glow-layer{display:none}}
+#work{position:relative}
